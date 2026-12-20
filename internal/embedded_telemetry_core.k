@@ -1,4 +1,4 @@
-namespace core;
+namespace embedded_telemetry_core;
 
 import std;
 

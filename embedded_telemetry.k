@@ -1,7 +1,7 @@
 namespace embedded_telemetry;
 
 import std;
-import .internal.core;
+import .internal.embedded_telemetry_core;
 
 struct TelemetryFrame {
     ok:          bool = false,
@@ -17,7 +17,7 @@ fn telemetry_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn encode_sample(ch: i64, tick: i64, val: i64) -> TelemetryFrame {
-    if !core::channel_ok(ch) || tick < 0 {
+    if !embedded_telemetry_core::channel_ok(ch) || tick < 0 {
         return TelemetryFrame { ok: false, rc: 1, .. };
     }
     let crc = (ch ^ (tick & 255) ^ (val & 255)) & 255;
