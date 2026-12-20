@@ -1,6 +1,6 @@
 # k-embedded-telemetry
 
-K1157 · 设备状态编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1157 · 设备状态编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 嵌入式定长遥测帧编码器，将通道号、节拍低 16 位、读数与 XOR 校验打包进 8 字节帧，拒绝越界通道。
 
@@ -11,7 +11,7 @@ K1157 · 设备状态编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import embedded_telemetry;`：
 
 ```sh
-k add kense-labs/k-embedded-telemetry --version "^0.1.0"
+k add kense-labs/k-embedded-telemetry --version "^0.1.1"
 k lock
 k audit
 ```
