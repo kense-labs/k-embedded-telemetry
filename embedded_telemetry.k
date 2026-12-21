@@ -11,12 +11,12 @@ struct TelemetryFrame {
     frame_bytes: i64  = 0,
 }
 
-fn telemetry_diagnostic(rc: i64) -> const u8[:] {
+inline fn telemetry_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid telemetry channel or negative tick";
 }
 
-fn encode_sample(ch: i64, tick: i64, val: i64) -> TelemetryFrame {
+inline fn encode_sample(ch: i64, tick: i64, val: i64) -> TelemetryFrame {
     if !embedded_telemetry_core::channel_ok(ch) || tick < 0 {
         return TelemetryFrame { ok: false, rc: 1, .. };
     }
